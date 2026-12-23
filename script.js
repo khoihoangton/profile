@@ -1,4 +1,4 @@
-const projectDetails = {
+const du_an_chi_tiet = {
   portfolio: {
     category: "Website",
     title: "Portfolio Website",
@@ -7,7 +7,8 @@ const projectDetails = {
     features: [
       "Thanh điều hướng cố định có menu thu gọn trên điện thoại.",
       "Bộ lọc dự án theo từng nhóm và hộp thoại xem chi tiết.",
-      "Chuyển đổi giao diện sáng/tối lưu trạng thái bằng localStorage.",
+      "Đồng bộ trạng thái menu theo vị trí cuộn trang.",
+      "Chuyển đổi giao diện sáng/tối lưu bằng localStorage.",
       "Kiểm tra dữ liệu biểu mẫu liên hệ bằng JavaScript thuần."
     ],
     contribution: "Tự lên bố cục, viết toàn bộ HTML5 ngữ nghĩa, CSS3 (Flexbox & Grid) và xử lý logic bằng JavaScript thuần.",
@@ -47,218 +48,282 @@ const projectDetails = {
   }
 };
 
-function initThemeToggle() {
-  const toggleBtn = document.getElementById("theme-toggle");
-  const themeIcon = document.getElementById("theme-icon");
-  const root = document.documentElement;
-  const savedTheme = localStorage.getItem("portfolio-theme") || "light";
+function khoi_tao_theme() {
+  const nut = document.getElementById("nut_doi_giao_dien");
+  const icon = document.getElementById("icon_giao_dien");
+  const goc = document.documentElement;
+  if (!nut || !icon) return;
 
-  function applyTheme(theme) {
-    if (theme === "dark") {
-      root.setAttribute("data-theme", "dark");
-      themeIcon.className = "fa-solid fa-sun";
+  const da_luu = localStorage.getItem("theme_portfolio") || "sang";
+
+  function ap_dung(che_do) {
+    if (che_do === "toi") {
+      goc.setAttribute("theme", "toi");
+      icon.className = "fa-solid fa-sun";
     } else {
-      root.removeAttribute("data-theme");
-      themeIcon.className = "fa-solid fa-moon";
+      goc.removeAttribute("theme");
+      icon.className = "fa-solid fa-moon";
     }
-    localStorage.setItem("portfolio-theme", theme);
+    localStorage.setItem("theme_portfolio", che_do);
   }
 
-  applyTheme(savedTheme);
-
-  toggleBtn.addEventListener("click", () => {
-    const nextTheme = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    applyTheme(nextTheme);
+  ap_dung(da_luu);
+  nut.addEventListener("click", () => {
+    ap_dung(goc.getAttribute("theme") === "toi" ? "sang" : "toi");
   });
 }
 
-function initMobileMenu() {
-  const menuBtn = document.getElementById("mobile-menu-btn");
-  const menuIcon = document.getElementById("menu-icon");
-  const nav = document.getElementById("main-nav");
-  const navLinks = document.querySelectorAll(".nav-link");
+function khoi_tao_menu() {
+  const nut = document.getElementById("nut_menu_dt");
+  const icon = document.getElementById("icon_menu_dt");
+  const menu = document.getElementById("menu");
+  if (!nut || !icon || !menu) return;
 
-  function setMenuState(isOpen) {
-    nav.classList.toggle("open", isOpen);
-    menuBtn.setAttribute("aria-expanded", String(isOpen));
-    menuIcon.className = isOpen ? "fa-solid fa-xmark" : "fa-solid fa-bars";
+  function dat_mo(mo) {
+    menu.classList.toggle("mo", mo);
+    nut.setAttribute("aria-expanded", String(mo));
+    icon.className = mo ? "fa-solid fa-xmark" : "fa-solid fa-bars";
   }
 
-  menuBtn.addEventListener("click", () => {
-    setMenuState(!nav.classList.contains("open"));
+  nut.addEventListener("click", () => dat_mo(!menu.classList.contains("mo")));
+  menu.querySelectorAll("a.nav_link").forEach((link) => {
+    link.addEventListener("click", () => dat_mo(false));
   });
+}
 
-  navLinks.forEach((link) => {
+function khoi_tao_cuon_menu() {
+  const links = Array.from(document.querySelectorAll(".menu_header a.nav_link"));
+  const mucs = links
+    .map((link) => {
+      const id = link.getAttribute("href")?.replace("#", "");
+      const el = id ? document.getElementById(id) : null;
+      return el ? { id, el, link } : null;
+    })
+    .filter(Boolean);
+  if (!mucs.length) return;
+
+  let khoa = 0;
+
+  function chon(id_chon) {
+    mucs.forEach(({ id, link }) => {
+      const dung = id === id_chon;
+      link.classList.toggle("hoat_dong", dung);
+      if (dung) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    });
+  }
+
+  links.forEach((link) => {
     link.addEventListener("click", () => {
-      navLinks.forEach((item) => item.classList.remove("active"));
-      link.classList.add("active");
-      setMenuState(false);
+      const id = link.getAttribute("href")?.replace("#", "");
+      if (id) {
+        chon(id);
+        khoa = Date.now() + 700;
+      }
     });
   });
+
+  const header = document.getElementById("Header");
+  const lech = header ? header.offsetHeight + 24 : 98;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      if (Date.now() < khoa) return;
+      const hien = entries
+        .filter((e) => e.isIntersecting)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+      if (hien.length) chon(hien[0].target.id);
+    },
+    { rootMargin: `-${lech}px 0px -55% 0px`, threshold: 0.05 }
+  );
+
+  mucs.forEach(({ el }) => observer.observe(el));
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (Date.now() < khoa) return;
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 8) {
+        chon(mucs[mucs.length - 1].id);
+      }
+    },
+    { passive: true }
+  );
 }
 
-function initProjectFilter() {
-  const filterBtns = document.querySelectorAll(".filter-btn");
-  const projectCards = document.querySelectorAll(".project-card");
+function khoi_tao_loc() {
+  const nut_loc = document.querySelectorAll(".nut_loc");
+  const the_du_an = document.querySelectorAll("#luoi_du_an .the_du_an");
 
-  filterBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const selected = btn.dataset.filter;
-
-      filterBtns.forEach((item) => item.classList.remove("active"));
-      btn.classList.add("active");
-
-      projectCards.forEach((card) => {
-        const shouldShow = selected === "all" || card.dataset.category === selected;
-        card.classList.toggle("hidden", !shouldShow);
+  nut_loc.forEach((nut) => {
+    nut.addEventListener("click", () => {
+      const nhom = nut.dataset.nhom;
+      nut_loc.forEach((b) => b.classList.remove("hoat_dong"));
+      nut.classList.add("hoat_dong");
+      the_du_an.forEach((the) => {
+        the.classList.toggle("an", nhom !== "all" && the.dataset.nhom !== nhom);
       });
     });
   });
 }
 
-function initProjectModal() {
-  const modal = document.getElementById("project-modal");
-  const closeBtn = document.getElementById("modal-close");
-  const openBtns = document.querySelectorAll(".open-modal-btn");
+function khoi_tao_modal() {
+  const modal = document.getElementById("hop_thoai_du_an");
+  const nut_dong = document.getElementById("nut_dong_hop_thoai");
+  if (!modal || !nut_dong) return;
 
-  const modalImage = document.getElementById("modal-image");
-  const modalCategory = document.getElementById("modal-category");
-  const modalTitle = document.getElementById("modal-title");
-  const modalProblem = document.getElementById("modal-problem");
-  const modalFeatures = document.getElementById("modal-features");
-  const modalContribution = document.getElementById("modal-contribution");
-  const modalChallenges = document.getElementById("modal-challenges");
-  const modalLesson = document.getElementById("modal-lesson");
-  const modalRepo = document.getElementById("modal-repo");
+  let nut_cuoi = null;
 
-  function openModal(projectId) {
-    const data = projectDetails[projectId];
-    if (!data) return;
+  function mo(ma, nut) {
+    const d = du_an_chi_tiet[ma];
+    if (!d) return;
+    nut_cuoi = nut || null;
 
-    modalImage.src = data.image;
-    modalImage.alt = `Hình minh họa dự án ${data.title}`;
-    modalCategory.textContent = data.category;
-    modalTitle.textContent = data.title;
-    modalProblem.textContent = data.problem;
-    modalContribution.textContent = data.contribution;
-    modalChallenges.textContent = data.challenges;
-    modalLesson.textContent = data.lesson;
-    modalRepo.href = data.repo;
+    const anh = document.getElementById("anh_hop_thoai");
+    anh.src = d.image;
+    anh.alt = `Hình minh họa dự án ${d.title}`;
 
-    modalFeatures.innerHTML = "";
-    data.features.forEach((feature) => {
+    document.getElementById("nhom_hop_thoai").textContent = d.category;
+    document.getElementById("tieu_de_hop_thoai").textContent = d.title;
+    document.getElementById("bai_toan_hop_thoai").textContent = d.problem;
+    document.getElementById("dong_gop_hop_thoai").textContent = d.contribution;
+    document.getElementById("kho_khan_hop_thoai").textContent = d.challenges;
+    document.getElementById("bai_hoc_hop_thoai").textContent = d.lesson;
+    document.getElementById("ma_nguon_hop_thoai").href = d.repo;
+
+    const ds = document.getElementById("tinh_nang_hop_thoai");
+    ds.innerHTML = "";
+    d.features.forEach((item) => {
       const li = document.createElement("li");
-      li.textContent = feature;
-      modalFeatures.appendChild(li);
+      li.textContent = item;
+      ds.appendChild(li);
     });
 
     modal.hidden = false;
     document.body.style.overflow = "hidden";
-    closeBtn.focus();
+    nut_dong.focus();
   }
 
-  function closeModal() {
+  function dong() {
     modal.hidden = true;
     document.body.style.overflow = "";
+    if (nut_cuoi) {
+      nut_cuoi.focus();
+      nut_cuoi = null;
+    }
   }
 
-  openBtns.forEach((btn) => {
-    btn.addEventListener("click", () => openModal(btn.dataset.projectId));
+  document.querySelectorAll(".nut_mo_hop_thoai").forEach((nut) => {
+    nut.addEventListener("click", () => mo(nut.dataset.maDuAn, nut));
   });
 
-  closeBtn.addEventListener("click", closeModal);
-
-  modal.addEventListener("click", (event) => {
-    if (event.target === modal) {
-      closeModal();
-    }
+  nut_dong.addEventListener("click", dong);
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) dong();
   });
-
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && !modal.hidden) {
-      closeModal();
-    }
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !modal.hidden) dong();
   });
 }
 
-function initContactForm() {
-  const form = document.getElementById("contact-form");
-  const fullNameInput = document.getElementById("full-name");
-  const emailInput = document.getElementById("email");
-  const subjectInput = document.getElementById("subject");
-  const messageInput = document.getElementById("message");
-  const statusEl = document.getElementById("form-status");
+function khoi_tao_form() {
+  const form = document.getElementById("bieu_mau_lien_he");
+  if (!form) return;
 
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const mau_email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-  function setError(input, errorId, message) {
-    const errorEl = document.getElementById(errorId);
-    errorEl.textContent = message;
-    input.classList.toggle("invalid", Boolean(message));
+  function loi(id_o, id_loi, msg) {
+    const o = document.getElementById(id_o);
+    const el = document.getElementById(id_loi);
+    if (el) el.textContent = msg;
+    if (o) o.classList.toggle("sai", Boolean(msg));
   }
 
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    let isValid = true;
-    statusEl.textContent = "";
-    statusEl.className = "form-status";
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    let hop_le = true;
+    const status = document.getElementById("trang_thai_form");
+    status.textContent = "";
+    status.className = "trang_thai_form";
 
-    const fullName = fullNameInput.value.trim();
-    const email = emailInput.value.trim();
-    const subject = subjectInput.value.trim();
-    const message = messageInput.value.trim();
+    const ten = document.getElementById("o_ho_ten").value.trim();
+    const email = document.getElementById("o_email").value.trim();
+    const chu_de = document.getElementById("o_chu_de").value.trim();
+    const noi_dung = document.getElementById("o_noi_dung").value.trim();
 
-    if (!fullName) {
-      setError(fullNameInput, "error-full-name", "Vui lòng nhập họ tên.");
-      isValid = false;
-    } else {
-      setError(fullNameInput, "error-full-name", "");
-    }
+    if (!ten) {
+      loi("o_ho_ten", "loi_ho_ten", "Vui lòng nhập họ tên.");
+      hop_le = false;
+    } else loi("o_ho_ten", "loi_ho_ten", "");
 
     if (!email) {
-      setError(emailInput, "error-email", "Vui lòng nhập email.");
-      isValid = false;
-    } else if (!emailRegex.test(email)) {
-      setError(emailInput, "error-email", "Email chưa đúng định dạng cơ bản.");
-      isValid = false;
-    } else {
-      setError(emailInput, "error-email", "");
-    }
+      loi("o_email", "loi_email", "Vui lòng nhập email.");
+      hop_le = false;
+    } else if (!mau_email.test(email)) {
+      loi("o_email", "loi_email", "Email chưa đúng định dạng cơ bản.");
+      hop_le = false;
+    } else loi("o_email", "loi_email", "");
 
-    if (subject.length < 5) {
-      setError(subjectInput, "error-subject", "Chủ đề phải có ít nhất 5 ký tự.");
-      isValid = false;
-    } else {
-      setError(subjectInput, "error-subject", "");
-    }
+    if (chu_de.length < 5) {
+      loi("o_chu_de", "loi_chu_de", "Chủ đề phải có ít nhất 5 ký tự.");
+      hop_le = false;
+    } else loi("o_chu_de", "loi_chu_de", "");
 
-    if (message.length < 20) {
-      setError(messageInput, "error-message", "Nội dung phải có ít nhất 20 ký tự.");
-      isValid = false;
-    } else {
-      setError(messageInput, "error-message", "");
-    }
+    if (noi_dung.length < 20) {
+      loi("o_noi_dung", "loi_noi_dung", "Nội dung phải có ít nhất 20 ký tự.");
+      hop_le = false;
+    } else loi("o_noi_dung", "loi_noi_dung", "");
 
-    if (isValid) {
-      statusEl.textContent = "Dữ liệu đã nhập hợp lệ. Đây là biểu mẫu mô phỏng, thông tin chưa được gửi.";
-      statusEl.classList.add("success");
+    if (hop_le) {
+      status.textContent = "Dữ liệu đã nhập hợp lệ. Đây là biểu mẫu mô phỏng, thông tin chưa được gửi.";
+      status.classList.add("ok");
       form.reset();
     }
   });
 }
 
-function initBackToTop() {
-  const backToTopBtn = document.getElementById("back-to-top");
-  backToTopBtn.addEventListener("click", () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+function khoi_tao_nut_noi() {
+  const nut_len_dau = document.getElementById("nut_len_dau_trang");
+  if (nut_len_dau) {
+    nut_len_dau.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "auto" }));
+  }
+
+  const khung = document.getElementById("lien_he_noi");
+  const nut_sdt = document.getElementById("nut_sdt_noi");
+  const toast = document.getElementById("thong_bao_noi");
+  if (!khung || !nut_sdt) return;
+
+  const sdt = khung.dataset.sdt || "0900000000";
+  let timer = null;
+
+  function hien_toast(msg) {
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.add("hien");
+    clearTimeout(timer);
+    timer = setTimeout(() => toast.classList.remove("hien"), 2200);
+  }
+
+  nut_sdt.addEventListener("click", async () => {
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(sdt);
+        hien_toast(`Đã sao chép SĐT: ${sdt}`);
+      } else {
+        hien_toast(`SĐT: ${sdt}`);
+      }
+    } catch {
+      window.location.href = `tel:${sdt}`;
+    }
   });
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  initThemeToggle();
-  initMobileMenu();
-  initProjectFilter();
-  initProjectModal();
-  initContactForm();
-  initBackToTop();
+  khoi_tao_theme();
+  khoi_tao_menu();
+  khoi_tao_cuon_menu();
+  khoi_tao_loc();
+  khoi_tao_modal();
+  khoi_tao_form();
+  khoi_tao_nut_noi();
 });
