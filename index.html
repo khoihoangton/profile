@@ -12,456 +12,408 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="site-header" id="site-header">
-    <div class="container header-inner">
-      <a href="#home" class="brand-logo" aria-label="Trang chủ KHOI.DEV">
-        <span class="logo-bracket">&lt;H&gt;</span>
-        <span class="logo-text">KHOI.DEV</span>
-      </a>
+  <div class="layout">
+    <header class="header">
+      <div class="container header-grid">
+        <a href="#trang_chu" class="logo">&lt;KHOI.DEV&gt;</a>
+        <nav class="nav" id="menu">
+          <ul>
+            <li><a href="#trang_chu" class="active">Trang chủ</a></li>
+            <li><a href="#gioi_thieu">Giới thiệu</a></li>
+            <li><a href="#ky_nang">Kỹ năng</a></li>
+            <li><a href="#du_an">Dự án</a></li>
+            <li><a href="#lien_he">Liên hệ</a></li>
+          </ul>
+        </nav>
 
-      <nav class="main-nav" id="main-nav" aria-label="Điều hướng chính">
-        <ul class="nav-list">
-          <li><a href="#home" class="nav-link active">Trang chủ</a></li>
-          <li><a href="#about" class="nav-link">Giới thiệu</a></li>
-          <li><a href="#skills" class="nav-link">Kỹ năng</a></li>
-          <li><a href="#projects" class="nav-link">Dự án</a></li>
-          <li><a href="#contact" class="nav-link">Liên hệ</a></li>
-        </ul>
-      </nav>
-
-      <div class="header-actions">
-        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Chuyển đổi giao diện sáng/tối" title="Chuyển đổi giao diện">
-          <i class="fa-solid fa-moon" id="theme-icon"></i>
-        </button>
-        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="main-nav">
-          <i class="fa-solid fa-bars" id="menu-icon"></i>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <main>
-    <section id="home" class="hero-section">
-      <div class="container hero-grid">
-        <div class="hero-content">
-          <p class="hero-greeting">Xin chào, mình là</p>
-          <h1 class="hero-title">Hoàng Khôi</h1>
-          <p class="hero-role">
-            <i class="fa-solid fa-graduation-cap"></i>
-            <span>Sinh viên Công nghệ thông tin — Định hướng Frontend Developer</span>
-          </p>
-          <p class="hero-description">
-            Đam mê công nghệ, yêu thích lập trình giao diện web và luôn tìm tòi học hỏi để tạo ra những sản phẩm số gọn gàng, tốc độ nhanh và hữu ích cho người dùng.
-          </p>
-          <div class="hero-buttons">
-            <a href="#projects" class="btn btn-primary">
-              <i class="fa-solid fa-code"></i>
-              <span>Xem dự án</span>
-              <i class="fa-solid fa-arrow-right"></i>
-            </a>
-            <a href="#contact" class="btn btn-outline">
-              <i class="fa-regular fa-envelope"></i>
-              <span>Liên hệ</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="hero-visual">
-          <div class="avatar-wrapper">
-            <div class="avatar-circle">
-              <img src="avt.jpg" alt="Ảnh đại diện của Tôn Hoàng Khôi" class="avatar-img">
-            </div>
-          </div>
+        <div class="actions">
+          <button type="button" class="nut-icon" id="nut_doi_giao_dien">
+            <i class="fa-solid fa-moon" id="icon_giao_dien"></i>
+          </button>
+          <a href="cv.pdf" download="CV-Ton-Hoang-Khoi.pdf" class="nut nut-primary nut-sm">
+            <i class="fa-solid fa-download"></i>
+            <span>Tải CV</span>
+          </a>
+          <button type="button" class="nut-icon" id="nut_menu_dt">
+            <i class="fa-solid fa-bars" id="icon_menu_dt"></i>
+          </button>
         </div>
       </div>
-    </section>
+    </header>
 
-    <section id="about" class="section">
-      <div class="container">
-        <div class="section-heading">
-          <i class="fa-solid fa-user section-icon"></i>
-          <h2>Giới thiệu bản thân</h2>
-        </div>
-
-        <div class="about-card card">
-          <div class="about-text">
-            <p>
-              Mình là <strong>Tôn Hoàng Khôi</strong>, sinh viên năm 2 ngành Công nghệ thông tin (lớp 25T2) tại Khoa Công nghệ số, Trường Đại học Sư phạm Kỹ thuật – Đại học Đà Nẵng. Từ khi bắt đầu học lập trình web, mình đặc biệt hứng thú với việc xây dựng giao diện tối giản, dễ thao tác và tối ưu trải nghiệm trên cả máy tính lẫn điện thoại.
+    <main class="content">
+      <section id="trang_chu">
+        <div class="container grid-2 gioithieu">
+          <div class="gioithieu-text">
+            <p>Xin chào, mình là</p>
+            <h1>Hoàng Khôi</h1>
+            <p class="vai_tro">
+              <i class="fa-solid fa-graduation-cap"></i>
+              <span>Sinh viên Công nghệ thông tin<span> — </span><br>Định hướng Frontend Developer</span>
             </p>
-            <p>
-              Bên cạnh giờ học trên lớp, mình thường tự thực hành thông qua các dự án nhỏ như quản lý quỹ lớp, công cụ tiện ích cá nhân và website trưng bày sản phẩm. Mục tiêu của mình là nắm vững nền tảng HTML, CSS, JavaScript thuần trước khi tiến xa hơn với các hệ thống web hiện đại.
-            </p>
-          </div>
-
-          <div class="about-details">
-            <div class="info-item">
-              <h3><i class="fa-solid fa-school"></i> Học vấn</h3>
-              <p>ĐH Sư phạm Kỹ thuật – ĐH Đà Nẵng</p>
-              <p class="muted">Công nghệ thông tin (2025 – 2029)</p>
-            </div>
-
-            <div class="info-item">
-              <h3><i class="fa-solid fa-star"></i> Điểm mạnh</h3>
-              <ul class="check-list">
-                <li><i class="fa-solid fa-check"></i> Tư duy logic, ham học hỏi</li>
-                <li><i class="fa-solid fa-check"></i> Làm việc nhóm và chủ động</li>
-              </ul>
-            </div>
-
-            <div class="info-item">
-              <h3><i class="fa-solid fa-bullseye"></i> Mục tiêu ngắn hạn</h3>
-              <p>Nâng cao kỹ năng Frontend, hoàn thiện các dự án thực tế và đạt GPA tích lũy từ 3.2 trở lên.</p>
+            <p>Đam mê công nghệ, yêu thích lập trình giao diện web và luôn tìm tòi học hỏi để tạo ra những sản phẩm số gọn gàng, tốc độ nhanh và hữu ích cho người dùng.</p>
+            <div class="actions">
+              <a href="#du_an" class="nut nut-primary">
+                <i class="fa-solid fa-code"></i>
+                <span>Xem dự án</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </a>
+              <a href="#lien_he" class="nut nut-gioithieu">
+                <i class="fa-regular fa-envelope"></i>
+                <span>Liên hệ</span>
+              </a>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <section id="skills" class="section section-alt">
-      <div class="container">
-        <div class="section-heading">
-          <i class="fa-solid fa-gear section-icon"></i>
-          <h2>Kỹ năng</h2>
-        </div>
-        <p class="section-note">Lưu ý: Các tỷ lệ phần trăm dưới đây là <strong>mức tự đánh giá</strong> dựa trên quá trình học tập và thực hành dự án cá nhân.</p>
-
-        <div class="skills-grid">
-          <article class="card skill-group">
-            <h3 class="group-title"><i class="fa-solid fa-code"></i> Kỹ năng chuyên môn</h3>
-            <div class="skill-list">
-              <div class="skill-item">
-                <div class="skill-header">
-                  <span><i class="fa-brands fa-html5 skill-icon html-color"></i> HTML5</span>
-                  <strong>90%</strong>
-                </div>
-                <div class="progress-track"><div class="progress-fill" style="width: 90%;"></div></div>
-                <p class="skill-desc">Xây dựng cấu trúc ngữ nghĩa rõ ràng, chuẩn tiếp cận cơ bản.</p>
-              </div>
-
-              <div class="skill-item">
-                <div class="skill-header">
-                  <span><i class="fa-brands fa-css3-alt skill-icon css-color"></i> CSS3</span>
-                  <strong>90%</strong>
-                </div>
-                <div class="progress-track"><div class="progress-fill" style="width: 90%;"></div></div>
-                <p class="skill-desc">Thành thạo Flexbox, Grid, biến CSS và thiết kế Responsive.</p>
-              </div>
-
-              <div class="skill-item">
-                <div class="skill-header">
-                  <span><i class="fa-brands fa-js skill-icon js-color"></i> JavaScript</span>
-                  <strong>85%</strong>
-                </div>
-                <div class="progress-track"><div class="progress-fill" style="width: 85%;"></div></div>
-                <p class="skill-desc">Xử lý DOM, sự kiện, kiểm tra dữ liệu biểu mẫu và localStorage.</p>
-              </div>
-
-              <div class="skill-item">
-                <div class="skill-header">
-                  <span><i class="fa-brands fa-git-alt skill-icon git-color"></i> Git &amp; GitHub</span>
-                  <strong>80%</strong>
-                </div>
-                <div class="progress-track"><div class="progress-fill" style="width: 80%;"></div></div>
-                <p class="skill-desc">Quản lý phiên bản mã nguồn, làm việc với nhánh và triển khai web tĩnh.</p>
-              </div>
-            </div>
-          </article>
-
-          <article class="card skill-group">
-            <h3 class="group-title"><i class="fa-solid fa-star"></i> Kỹ năng bổ trợ</h3>
-            <div class="skill-list">
-              <div class="skill-item">
-                <div class="skill-header">
-                  <span><i class="fa-solid fa-users skill-icon soft-color"></i> Làm việc nhóm</span>
-                  <strong>95%</strong>
-                </div>
-                <div class="progress-track"><div class="progress-fill" style="width: 95%;"></div></div>
-                <p class="skill-desc">Phối hợp tốt trong các bài tập lớn và hoạt động Ban cán sự lớp.</p>
-              </div>
-
-              <div class="skill-item">
-                <div class="skill-header">
-                  <span><i class="fa-solid fa-chalkboard-user skill-icon soft-color"></i> Thuyết trình</span>
-                  <strong>90%</strong>
-                </div>
-                <div class="progress-track"><div class="progress-fill" style="width: 90%;"></div></div>
-                <p class="skill-desc">Trình bày mạch lạc ý tưởng sản phẩm và báo cáo học phần.</p>
-              </div>
-
-              <div class="skill-item">
-                <div class="skill-header">
-                  <span><i class="fa-regular fa-clock skill-icon soft-color"></i> Quản lý thời gian</span>
-                  <strong>90%</strong>
-                </div>
-                <div class="progress-track"><div class="progress-fill" style="width: 90%;"></div></div>
-                <p class="skill-desc">Sắp xếp lịch học, tự học lập trình và hoàn thành đúng tiến độ.</p>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="projects" class="section">
-      <div class="container">
-        <div class="projects-header">
-          <div class="section-heading">
-            <i class="fa-solid fa-folder-open section-icon"></i>
-            <h2>Dự án của tôi</h2>
-          </div>
-
-          <div class="filter-bar" role="group" aria-label="Lọc dự án theo nhóm">
-            <button type="button" class="filter-btn active" data-filter="all">Tất cả</button>
-            <button type="button" class="filter-btn" data-filter="website">Website</button>
-            <button type="button" class="filter-btn" data-filter="application">Application</button>
-            <button type="button" class="filter-btn" data-filter="ui-design">UI Design</button>
+          <div class="avt">
+            <img src="avt.jpg" alt="Ảnh đại diện của Tôn Hoàng Khôi">
           </div>
         </div>
+      </section>
 
-        <div class="projects-grid" id="projects-grid">
-          <article class="card project-card" data-category="website">
-            <div class="project-thumb">
+      <section id="gioi_thieu">
+        <div class="container">
+          <h2><i class="fa-solid fa-user"></i> Giới thiệu bản thân</h2>
+
+          <div class="card stack">
+            <div class="stack">
+              <p>
+                Mình là <strong>Tôn Hoàng Khôi</strong>, sinh viên năm 2 ngành Công nghệ thông tin (lớp 25T2) tại Khoa Công nghệ số, Trường Đại học Sư phạm Kỹ thuật – Đại học Đà Nẵng. Từ khi bắt đầu học lập trình web, mình đặc biệt hứng thú với việc xây dựng giao diện tối giản, dễ thao tác và tối ưu trải nghiệm trên cả máy tính lẫn điện thoại.
+              </p>
+              <p>
+                Bên cạnh giờ học trên lớp, mình thường tự thực hành thông qua các dự án nhỏ như quản lý quỹ lớp, công cụ tiện ích cá nhân và website trưng bày sản phẩm. Mục tiêu của mình là nắm vững nền tảng HTML, CSS, JavaScript thuần trước khi tiến xa hơn với các hệ thống web hiện đại.
+              </p>
+            </div>
+
+            <div class="grid-3 thong_tin_nho">
+              <div>
+                <h3><i class="fa-solid fa-school"></i> Học vấn</h3>
+                <p>ĐH Sư phạm Kỹ thuật – ĐH Đà Nẵng</p>
+                <p>Công nghệ thông tin (2025 – 2029)</p>
+              </div>
+
+              <div>
+                <h3><i class="fa-solid fa-star"></i> Điểm mạnh</h3>
+                <ul>
+                  <li><i class="fa-solid fa-check"></i> Tư duy logic, ham học hỏi</li>
+                  <li><i class="fa-solid fa-check"></i> Làm việc nhóm và chủ động</li>
+                </ul>
+              </div>
+
+              <div>
+                <h3><i class="fa-solid fa-bullseye"></i> Mục tiêu ngắn hạn</h3>
+                <p>Nâng cao kỹ năng Frontend, hoàn thiện các dự án thực tế và đạt GPA tích lũy từ 3.2 trở lên.</p>
+              </div>
+            </div>
+
+            <div class="nut_phai">
+              <a href="cv-khoi.pdf" target="_blank" rel="noopener noreferrer" class="nut nut-gioithieu">
+                <i class="fa-regular fa-file-pdf"></i>
+                <span>Xem CV (PDF)</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="ky_nang">
+        <div class="container">
+          <h2><i class="fa-solid fa-gear"></i> Kỹ năng</h2>
+          <p class="ghi_chu">Lưu ý: Các tỷ lệ phần trăm dưới đây là <strong>mức tự đánh giá</strong> dựa trên quá trình học tập và thực hành dự án cá nhân.</p>
+
+          <div class="grid-2">
+            <article class="card">
+              <h3><i class="fa-solid fa-code"></i> Kỹ năng chuyên môn</h3>
+              <div class="stack">
+                <div>
+                  <div class="row">
+                    <span><i class="fa-brands fa-html5"></i> HTML5</span>
+                    <strong>90%</strong>
+                  </div>
+                  <div class="thanh_tien_do"><div style="width: 90%;"></div></div>
+                  <p>Xây dựng cấu trúc ngữ nghĩa rõ ràng, chuẩn tiếp cận cơ bản.</p>
+                </div>
+
+                <div>
+                  <div class="row">
+                    <span><i class="fa-brands fa-css3-alt"></i> CSS3</span>
+                    <strong>90%</strong>
+                  </div>
+                  <div class="thanh_tien_do"><div style="width: 90%;"></div></div>
+                  <p>Thành thạo Flexbox, Grid, biến CSS và thiết kế Responsive.</p>
+                </div>
+
+                <div>
+                  <div class="row">
+                    <span><i class="fa-brands fa-js"></i> JavaScript</span>
+                    <strong>85%</strong>
+                  </div>
+                  <div class="thanh_tien_do"><div style="width: 85%;"></div></div>
+                  <p>Xử lý DOM, sự kiện, kiểm tra dữ liệu biểu mẫu và localStorage.</p>
+                </div>
+
+                <div>
+                  <div class="row">
+                    <span><i class="fa-brands fa-git-alt"></i> Git &amp; GitHub</span>
+                    <strong>80%</strong>
+                  </div>
+                  <div class="thanh_tien_do"><div style="width: 80%;"></div></div>
+                  <p>Quản lý phiên bản mã nguồn, làm việc với nhánh và triển khai web tĩnh.</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="card">
+              <h3><i class="fa-solid fa-star"></i> Kỹ năng bổ trợ</h3>
+              <div class="stack">
+                <div>
+                  <div class="row">
+                    <span><i class="fa-solid fa-users"></i> Làm việc nhóm</span>
+                    <strong>95%</strong>
+                  </div>
+                  <div class="thanh_tien_do"><div style="width: 95%;"></div></div>
+                  <p>Phối hợp tốt trong các bài tập lớn và hoạt động Ban cán sự lớp.</p>
+                </div>
+
+                <div>
+                  <div class="row">
+                    <span><i class="fa-solid fa-chalkboard-user"></i> Thuyết trình</span>
+                    <strong>90%</strong>
+                  </div>
+                  <div class="thanh_tien_do"><div style="width: 90%;"></div></div>
+                  <p>Trình bày mạch lạc ý tưởng sản phẩm và báo cáo học phần.</p>
+                </div>
+
+                <div>
+                  <div class="row">
+                    <span><i class="fa-regular fa-clock"></i> Quản lý thời gian</span>
+                    <strong>90%</strong>
+                  </div>
+                  <div class="thanh_tien_do"><div style="width: 90%;"></div></div>
+                  <p>Sắp xếp lịch học, tự học lập trình và hoàn thành đúng tiến độ.</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="du_an">
+        <div class="container">
+          <div class="row dau_du_an">
+            <h2><i class="fa-solid fa-folder-open"></i> Dự án của tôi</h2>
+
+            <div class="actions" role="group">
+              <button type="button" class="active" data-nhom="all">Tất cả</button>
+              <button type="button" data-nhom="website">Website</button>
+              <button type="button" data-nhom="application">Application</button>
+              <button type="button" data-nhom="ui-design">UI Design</button>
+            </div>
+          </div>
+
+          <div class="grid-3 ds_du_an">
+            <article class="card project" data-nhom="website">
               <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=80" alt="Giao diện dự án Portfolio Website">
-            </div>
-            <div class="project-body">
-              <span class="category-badge">Website</span>
-              <h3>Portfolio Website</h3>
-              <p class="project-desc">Website giới thiệu bản thân, kỹ năng và các dự án cá nhân chuẩn responsive.</p>
-              <p class="project-role"><strong>Vai trò:</strong> Thiết kế giao diện &amp; lập trình toàn bộ Frontend.</p>
-              <div class="tech-tags">
-                <span>HTML5</span>
-                <span>CSS3</span>
-                <span>JavaScript</span>
-              </div>
-              <div class="project-footer">
-                <div class="project-links">
-                  <a href="https://github.com/khoihoangton" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> GitHub</a>
-                  <a href="#home"><i class="fa-solid fa-arrow-up-right-from-square"></i> Demo</a>
+              <div class="project-body">
+                <span class="tag">Website</span>
+                <h3>Portfolio Website</h3>
+                <p>Website giới thiệu bản thân, kỹ năng và các dự án cá nhân chuẩn responsive.</p>
+                <p><strong>Vai trò:</strong> Thiết kế giao diện &amp; lập trình toàn bộ Frontend.</p>
+                <div class="tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span></div>
+                <div class="row">
+                  <div>
+                    <a href="https://github.com/khoihoangton" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> GitHub</a>
+                    <a href="#trang_chu"><i class="fa-solid fa-arrow-up-right-from-square"></i> Demo</a>
+                  </div>
+                  <button type="button" class="nut nut-primary nut-sm" data-ma-du-an="portfolio">
+                    Xem chi tiết <i class="fa-solid fa-arrow-right"></i>
+                  </button>
                 </div>
-                <button type="button" class="btn btn-primary btn-sm open-modal-btn" data-project-id="portfolio">
-                  Xem chi tiết <i class="fa-solid fa-arrow-right"></i>
-                </button>
               </div>
-            </div>
-          </article>
+            </article>
 
-          <article class="card project-card" data-category="application">
-            <div class="project-thumb">
+            <article class="card project" data-nhom="application">
               <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" alt="Giao diện ứng dụng Quản lý quỹ lớp">
-            </div>
-            <div class="project-body">
-              <span class="category-badge">Application</span>
-              <h3>Quản Lý Quỹ Lớp</h3>
-              <p class="project-desc">Công cụ theo dõi đóng góp, thu chi và gửi thông báo lịch họp định kỳ cho lớp.</p>
-              <p class="project-role"><strong>Vai trò:</strong> Xây dựng luồng nghiệp vụ và tự động hóa thông báo.</p>
-              <div class="tech-tags">
-                <span>JavaScript</span>
-                <span>HTML/CSS</span>
-                <span>Google Sheets</span>
-              </div>
-              <div class="project-footer">
-                <div class="project-links">
-                  <a href="https://github.com/khoihoangton" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> GitHub</a>
+              <div class="project-body">
+                <span class="tag">Application</span>
+                <h3>Quản Lý Quỹ Lớp</h3>
+                <p>Công cụ theo dõi đóng góp, thu chi và gửi thông báo lịch họp định kỳ cho lớp.</p>
+                <p><strong>Vai trò:</strong> Xây dựng luồng nghiệp vụ và tự động hóa thông báo.</p>
+                <div class="tags"><span>JavaScript</span><span>HTML/CSS</span><span>Google Sheets</span></div>
+                <div class="row">
+                  <div>
+                    <a href="https://github.com/khoihoangton" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> GitHub</a>
+                  </div>
+                  <button type="button" class="nut nut-primary nut-sm" data-ma-du-an="class-fund">
+                    Xem chi tiết <i class="fa-solid fa-arrow-right"></i>
+                  </button>
                 </div>
-                <button type="button" class="btn btn-primary btn-sm open-modal-btn" data-project-id="class-fund">
-                  Xem chi tiết <i class="fa-solid fa-arrow-right"></i>
-                </button>
               </div>
-            </div>
-          </article>
+            </article>
 
-          <article class="card project-card" data-category="ui-design">
-            <div class="project-thumb">
+            <article class="card project" data-nhom="ui-design">
               <img src="https://images.unsplash.com/photo-1555421689-d68471e189f2?auto=format&fit=crop&w=800&q=80" alt="Giao diện thiết kế Smart Menu">
-            </div>
-            <div class="project-body">
-              <span class="category-badge">UI Design</span>
-              <h3>Smart Menu Quán Ăn</h3>
-              <p class="project-desc">Thiết kế giao diện thực đơn điện tử tối giản, hỗ trợ ghi chú món và quản lý bàn.</p>
-              <p class="project-role"><strong>Vai trò:</strong> Thiết kế UI/UX theo hướng mobile-first.</p>
-              <div class="tech-tags">
-                <span>Figma</span>
-                <span>CSS Grid</span>
-                <span>UI/UX</span>
+              <div class="project-body">
+                <span class="tag">UI Design</span>
+                <h3>Smart Menu Quán Ăn</h3>
+                <p>Thiết kế giao diện thực đơn điện tử tối giản, hỗ trợ ghi chú món và quản lý bàn.</p>
+                <p><strong>Vai trò:</strong> Thiết kế UI/UX theo hướng mobile-first.</p>
+                <div class="tags"><span>Figma</span><span>CSS Grid</span><span>UI/UX</span></div>
+                <div class="row">
+                  <div>
+                    <a href="https://github.com/khoihoangton" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> GitHub</a>
+                  </div>
+                  <button type="button" class="nut nut-primary nut-sm" data-ma-du-an="smart-menu">
+                    Xem chi tiết <i class="fa-solid fa-arrow-right"></i>
+                  </button>
+                </div>
               </div>
-              <div class="project-footer">
-                <div class="project-links">
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="lien_he">
+        <div class="container grid-2">
+          <div class="cot">
+            <h2><i class="fa-solid fa-clock-rotate-left"></i> Học vấn &amp; Hoạt động</h2>
+            <div class="card stack">
+              <article class="moc_thoi_gian">
+                <span>2025 – Hiện tại</span>
+                <h3>Sinh viên ĐHSPKT – ĐH Đà Nẵng</h3>
+                <p>Theo học ngành Công nghệ thông tin (lớp 25T2), tập trung vào nền tảng lập trình và thiết kế web.</p>
+              </article>
+
+              <article class="moc_thoi_gian">
+                <span>2025</span>
+                <h3>Ngày hội Tân sinh viên – Khoa Công nghệ số</h3>
+                <p>Tham gia kết nối cộng đồng sinh viên và tìm hiểu các câu lạc bộ học thuật của khoa.</p>
+              </article>
+
+              <article class="moc_thoi_gian">
+                <span>2026</span>
+                <h3>Thành viên Ban cán sự lớp &amp; Dự án học phần</h3>
+                <p>Hỗ trợ quản lý quỹ lớp, tổng hợp lịch họp và hoàn thành tốt các bài tập lớn môn lập trình web.</p>
+              </article>
+            </div>
+          </div>
+
+          <div class="cot">
+            <h2><i class="fa-solid fa-envelope"></i> Liên hệ</h2>
+            <div class="card">
+              <div class="row thong_tin_lh">
+                <a href="mailto:tonhoangkhoi@example.com"><i class="fa-solid fa-at"></i> tonhoangkhoi@example.com</a>
+                <div class="actions">
                   <a href="https://github.com/khoihoangton" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> GitHub</a>
+                  <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
                 </div>
-                <button type="button" class="btn btn-primary btn-sm open-modal-btn" data-project-id="smart-menu">
-                  Xem chi tiết <i class="fa-solid fa-arrow-right"></i>
+              </div>
+
+              <form id="bieu_mau_lien_he" class="stack" novalidate>
+                <div class="grid-2">
+                  <div>
+                    <label>Họ tên <span class="loi">*</span>
+                      <input type="text" name="ho_ten" placeholder="Nhập họ tên...">
+                    </label>
+                    <small class="loi" id="loi_ho_ten"></small>
+                  </div>
+
+                  <div>
+                    <label>Email <span class="loi">*</span>
+                      <input type="email" name="email" placeholder="Nhập email...">
+                    </label>
+                    <small class="loi" id="loi_email"></small>
+                  </div>
+                </div>
+
+                <div>
+                  <label>Chủ đề <span class="loi">*</span>
+                    <input type="text" name="chu_de" placeholder="Nhập chủ đề (ít nhất 5 ký tự)...">
+                  </label>
+                  <small class="loi" id="loi_chu_de"></small>
+                </div>
+
+                <div>
+                  <label>Nội dung <span class="loi">*</span>
+                    <textarea name="noi_dung" rows="4" placeholder="Nhập nội dung của bạn (ít nhất 20 ký tự)..."></textarea>
+                  </label>
+                  <small class="loi" id="loi_noi_dung"></small>
+                </div>
+
+                <button type="submit" class="nut nut-primary">
+                  <i class="fa-solid fa-paper-plane"></i>
+                  <span>Gửi liên hệ</span>
                 </button>
-              </div>
+
+                <p id="trang_thai_form" role="status"></p>
+              </form>
             </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="timeline-contact" class="section section-alt">
-      <div class="container dual-grid">
-        <div class="timeline-col">
-            <div class="section-heading">
-                <i class="fa-solid fa-clock-rotate-left section-icon"></i>
-                <h2>Học vấn &amp; Hoạt động</h2>
-            </div>
-
-            <div class="card timeline-card">
-                <div class="timeline">
-                <article class="timeline-item">
-                    <span class="timeline-dot"></span>
-                    <span class="timeline-date">2025 – Hiện tại</span>
-                    <h3>Sinh viên ĐHSPKT – ĐH Đà Nẵng</h3>
-                    <p>Theo học ngành Công nghệ thông tin (lớp 25T2), tập trung vào nền tảng lập trình và thiết kế web.</p>
-                </article>
-
-                <article class="timeline-item">
-                    <span class="timeline-dot"></span>
-                    <span class="timeline-date">2025</span>
-                    <h3>Ngày hội Tân sinh viên – Khoa Công nghệ số</h3>
-                    <p>Tham gia kết nối cộng đồng sinh viên và tìm hiểu các câu lạc bộ học thuật của khoa.</p>
-                </article>
-
-                <article class="timeline-item">
-                    <span class="timeline-dot"></span>
-                    <span class="timeline-date">2026</span>
-                    <h3>Thành viên Ban cán sự lớp &amp; Dự án học phần</h3>
-                    <p>Hỗ trợ quản lý quỹ lớp, tổng hợp lịch họp và hoàn thành tốt các bài tập lớn môn lập trình web.</p>
-                </article>
-                </div>
-            </div>
-            </div>
-
-        <div id="contact" class="contact-col">
-          <div class="section-heading">
-            <i class="fa-solid fa-envelope section-icon"></i>
-            <h2>Liên hệ</h2>
-          </div>
-
-          <div class="card contact-card">
-            <div class="contact-info">
-              <p><i class="fa-solid fa-at"></i> <a href="mailto:tonhoangkhoi@example.com">tonhoangkhoi@example.com</a></p>
-              <div class="social-inline">
-                <a href="https://github.com/khoihoangton" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> GitHub</a>
-                <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
-              </div>
-            </div>
-
-            <form id="contact-form" novalidate>
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="full-name">Họ tên <span class="required">*</span></label>
-                  <input type="text" id="full-name" name="fullName" placeholder="Nhập họ tên...">
-                  <small class="error-msg" id="error-full-name"></small>
-                </div>
-
-                <div class="form-group">
-                  <label for="email">Email <span class="required">*</span></label>
-                  <input type="email" id="email" name="email" placeholder="Nhập email...">
-                  <small class="error-msg" id="error-email"></small>
-                </div>
-              </div>
-
-              <div class="form-group">
-                <label for="subject">Chủ đề <span class="required">*</span></label>
-                <input type="text" id="subject" name="subject" placeholder="Nhập chủ đề (ít nhất 5 ký tự)...">
-                <small class="error-msg" id="error-subject"></small>
-              </div>
-
-              <div class="form-group">
-                <label for="message">Nội dung <span class="required">*</span></label>
-                <textarea id="message" name="message" rows="4" placeholder="Nhập nội dung của bạn (ít nhất 20 ký tự)..."></textarea>
-                <small class="error-msg" id="error-message"></small>
-              </div>
-
-              <button type="submit" class="btn btn-primary btn-full">
-                <i class="fa-solid fa-paper-plane"></i>
-                <span>Gửi liên hệ</span>
-              </button>
-
-              <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-            </form>
           </div>
         </div>
-      </div>
-    </section>
-  </main>
+      </section>
+    </main>
 
-  <footer class="site-footer">
-    <svg class="footer-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
-      <path class="wave-top" d="M0,0 L1440,0 L1440,34 C1220,76 920,104 540,78 C290,61 120,42 0,68 Z"></path>
-      <path class="wave-accent" d="M0,56 C150,36 330,68 580,82 C940,102 1230,72 1440,26 L1440,52 C1210,96 920,122 540,94 C290,76 130,58 0,84 Z"></path>
-    </svg>
+    <footer class="footer">
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path d="M0,0 L1440,0 L1440,34 C1220,76 920,104 540,78 C290,61 120,42 0,68 Z"></path>
+        <path d="M0,56 C150,36 330,68 580,82 C940,102 1230,72 1440,26 L1440,52 C1210,96 920,122 540,94 C290,76 130,58 0,84 Z"></path>
+      </svg>
 
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <p class="footer-copy"><strong>KHOI.DEV</strong> &copy; 2026 - Tôn Hoàng Khôi</p>
-        <p class="footer-credits">
-          <i class="fa-solid fa-arrow-up-right-from-square"></i>
-          <span>Nguồn tài nguyên: Unsplash, Font Awesome</span>
-        </p>
-      </div>
-
-      <div class="footer-right-group">
-        <div class="footer-links">
-          <a href="https://github.com/khoihoangton" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-            <i class="fa-brands fa-github"></i>
-          </a>
-          <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-            <i class="fa-brands fa-linkedin-in"></i>
-          </a>
-          <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
-            <i class="fa-brands fa-youtube"></i>
-          </a>
-          <a href="mailto:tonhoangkhoi@example.com" aria-label="Email">
-            <i class="fa-solid fa-envelope"></i>
-          </a>
+      <div class="container row">
+        <div>
+          <p><strong>KHOI.DEV</strong> &copy; 2026 - Tôn Hoàng Khôi</p>
         </div>
 
-        <button type="button" class="btn-back-top" id="back-to-top">
-          <i class="fa-solid fa-arrow-up"></i>
-          <span>Về đầu trang</span>
-        </button>
-      </div>
-    </div>
-  </footer>
+        <div class="actions">
+          <div class="mang_xh">
+            <a href="https://github.com/khoihoangton" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i></a>
+            <a href="mailto:tonhoangkhoi@example.com"><i class="fa-solid fa-envelope"></i></a>
+          </div>
 
-  <div class="modal-overlay" id="project-modal" hidden>
-    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-      <button type="button" class="modal-close" id="modal-close" aria-label="Đóng hộp thoại">
+          <button type="button" id="nut_len_dau_trang" class="nut nut-footer">
+            <i class="fa-solid fa-arrow-up"></i>
+            <span>Về đầu trang</span>
+          </button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div id="lien_he_noi" data-sdt="0900000000">
+    <a href="https://github.com/khoihoangton" target="_blank" rel="noopener noreferrer">
+      <span>GitHub</span>
+      <i class="fa-brands fa-github"></i>
+    </a>
+    <a href="https://zalo.me/0900000000" target="_blank" rel="noopener noreferrer">
+      <span>Zalo</span>
+      <strong>Z</strong>
+    </a>
+    <button type="button" id="nut_sdt_noi">
+      <span>0900 000 000</span>
+      <i class="fa-solid fa-phone"></i>
+    </button>
+    <p id="thong_bao_noi" role="status"></p>
+  </div>
+
+  <div id="hop_thoai_du_an" hidden>
+    <div role="dialog" class="hop_thoai">
+      <button type="button" id="nut_dong_hop_thoai">
         <i class="fa-solid fa-xmark"></i>
       </button>
-      <img src="" alt="" id="modal-image" class="modal-image">
-      <div class="modal-body">
-        <span class="category-badge" id="modal-category"></span>
-        <h3 id="modal-title"></h3>
-        <div class="modal-detail-list">
-          <div>
-            <h4>Bài toán cần giải quyết</h4>
-            <p id="modal-problem"></p>
-          </div>
-          <div>
-            <h4>Các chức năng chính</h4>
-            <ul id="modal-features"></ul>
-          </div>
-          <div>
-            <h4>Đóng góp cá nhân</h4>
-            <p id="modal-contribution"></p>
-          </div>
-          <div>
-            <h4>Khó khăn và cách xử lý</h4>
-            <p id="modal-challenges"></p>
-          </div>
-          <div>
-            <h4>Kết quả và bài học rút ra</h4>
-            <p id="modal-lesson"></p>
-          </div>
+      <img src="" alt="" id="anh_hop_thoai">
+      <div class="stack">
+        <span id="nhom_hop_thoai" class="tag"></span>
+        <h3 id="tieu_de_hop_thoai"></h3>
+        <div class="stack">
+          <div><h4>Bài toán cần giải quyết</h4><p id="bai_toan_hop_thoai"></p></div>
+          <div><h4>Các chức năng chính</h4><ul id="tinh_nang_hop_thoai"></ul></div>
+          <div><h4>Đóng góp cá nhân</h4><p id="dong_gop_hop_thoai"></p></div>
+          <div><h4>Khó khăn và cách xử lý</h4><p id="kho_khan_hop_thoai"></p></div>
+          <div><h4>Kết quả và bài học rút ra</h4><p id="bai_hoc_hop_thoai"></p></div>
         </div>
-        <div class="modal-actions">
-          <a href="#" target="_blank" rel="noopener noreferrer" id="modal-repo" class="btn btn-primary btn-sm">
-            <i class="fa-brands fa-github"></i> Xem mã nguồn
-          </a>
-        </div>
+        <a href="#" target="_blank" rel="noopener noreferrer" id="ma_nguon_hop_thoai" class="nut nut-primary nut-sm">
+          <i class="fa-brands fa-github"></i> Xem mã nguồn
+        </a>
       </div>
     </div>
   </div>
